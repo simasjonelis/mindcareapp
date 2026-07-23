@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>MindCare — calm, closer than ever</title>
+    <meta
+      name="description"
+      content="MindCare is a privacy-first mental wellness app: mood tracking, breathing, meditation, on-device AI support, and optional Health Connect — all on your device."
+    />
+    <meta name="theme-color" content="#0a1c2b" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Sora:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --ink: #07131f;
+        --foam: #e7fbf4;
+        --mint: #2ec4a2;
+        --mint-soft: #9aefd6;
+        --deep: #0a1c2b;
+        --card: #132536;
+        --text: #eef8f4;
+        --muted: rgba(238, 248, 244, 0.68);
+        --font-display: 'Fraunces', Georgia, serif;
+        --font-ui: 'Sora', system-ui, sans-serif;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        margin: 0;
+        font-family: var(--font-ui);
+        color: var(--text);
+        background: var(--deep);
+        line-height: 1.5;
+        overflow-x: hidden;
+      }
+
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+
+      .bg {
+        position: fixed;
+        inset: 0;
+        z-index: -2;
+        background:
+          radial-gradient(90% 60% at 70% -10%, rgba(46, 196, 162, 0.34), transparent 55%),
+          radial-gradient(70% 50% at 10% 90%, rgba(61, 214, 176, 0.14), transparent 50%),
+          linear-gradient(165deg, #0a1c2b 0%, #123447 45%, #0c2434 75%, #07131f 100%);
+      }
+
+      .grain {
+        position: fixed;
+        inset: 0;
+        z-index: -1;
+        opacity: 0.05;
+        pointer-events: none;
+        background-image: radial-gradient(circle at 1px 1px, #fff 1px, transparent 0);
+        background-size: 22px 22px;
+      }
+
+      .wrap {
+        width: min(1120px, calc(100% - 2rem));
+        margin: 0 auto;
+      }
+
+      header.nav {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 1.25rem 0;
+        animation: rise 0.8s ease both;
+      }
+
+      .brand {
+        font-family: var(--font-display);
+        font-weight: 700;
+        font-size: 1.35rem;
+        letter-spacing: -0.02em;
+      }
+
+      .nav-links {
+        display: flex;
+        gap: 1rem;
+        align-items: center;
+        font-size: 0.92rem;
+        color: var(--muted);
+      }
+
+      .nav-links a:hover {
+        color: var(--mint-soft);
+      }
+
+      .hero {
+        min-height: calc(100svh - 5rem);
+        display: grid;
+        grid-template-columns: 1.05fr 0.95fr;
+        gap: 2.5rem;
+        align-items: center;
+        padding: 1rem 0 3rem;
+      }
+
+      .eyebrow {
+        display: inline-block;
+        font-size: 0.78rem;
+        font-weight: 600;
+        letter-spacing: 0.28em;
+        text-transform: uppercase;
+        color: var(--mint-soft);
+        margin-bottom: 1rem;
+        animation: rise 0.9s ease both;
+      }
+
+      h1 {
+        font-family: var(--font-display);
+        font-size: clamp(2.6rem, 6vw, 4.4rem);
+        line-height: 1.05;
+        letter-spacing: -0.03em;
+        margin: 0 0 1rem;
+        font-weight: 700;
+        animation: rise 1s ease both;
+      }
+
+      h1 span {
+        color: var(--mint-soft);
+      }
+
+      .lede {
+        font-size: clamp(1rem, 2vw, 1.15rem);
+        color: var(--muted);
+        max-width: 34rem;
+        margin: 0 0 1.75rem;
+        animation: rise 1.1s ease both;
+      }
+
+      .cta-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.85rem;
+        animation: rise 1.2s ease both;
+      }
+
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.5rem;
+        border-radius: 999px;
+        padding: 0.9rem 1.35rem;
+        font-weight: 600;
+        font-size: 0.95rem;
+        transition:
+          transform 0.2s ease,
+          background 0.2s ease,
+          border-color 0.2s ease;
+      }
+
+      .btn:hover {
+        transform: translateY(-2px);
+      }
+
+      .btn-primary {
+        background: linear-gradient(135deg, #3dd6b0, #1fa889);
+        color: #06241c;
+        box-shadow: 0 12px 30px rgba(46, 196, 162, 0.28);
+      }
+
+      .btn-ghost {
+        border: 1px solid rgba(255, 255, 255, 0.18);
+        background: rgba(255, 255, 255, 0.04);
+        color: var(--text);
+      }
+
+      .phone-stage {
+        display: flex;
+        justify-content: center;
+        animation: float-in 1.2s ease both;
+      }
+
+      .phone {
+        width: min(320px, 78vw);
+        aspect-ratio: 9 / 19.5;
+        border-radius: 2.4rem;
+        padding: 0.55rem;
+        background: linear-gradient(160deg, #2a3b4c, #0c141d 55%, #05090e);
+        box-shadow:
+          0 40px 80px rgba(0, 0, 0, 0.45),
+          0 0 0 1px rgba(255, 255, 255, 0.1);
+        position: relative;
+        animation: float 7s ease-in-out infinite;
+      }
+
+      .phone-screen {
+        height: 100%;
+        border-radius: 2rem;
+        overflow: hidden;
+        background: #0b1a28;
+        position: relative;
+      }
+
+      .notch {
+        position: absolute;
+        top: 0.55rem;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 38%;
+        height: 1.1rem;
+        background: #050b12;
+        border-radius: 999px;
+        z-index: 2;
+      }
+
+      .status {
+        display: flex;
+        justify-content: space-between;
+        padding: 0.85rem 1.1rem 0;
+        font-size: 0.68rem;
+        font-weight: 600;
+        color: rgba(255, 255, 255, 0.9);
+      }
+
+      .phone-header {
+        background: linear-gradient(145deg, #45dbb4, #2ec4a2 55%, #1aa884);
+        border-bottom-left-radius: 1.4rem;
+        border-bottom-right-radius: 1.4rem;
+        padding: 0 0 1.2rem;
+      }
+
+      .phone-header h2 {
+        margin: 0.9rem 1.1rem 0.25rem;
+        font-family: var(--font-display);
+        font-size: 1.35rem;
+        line-height: 1.1;
+      }
+
+      .phone-header p {
+        margin: 0 1.1rem;
+        font-size: 0.72rem;
+        opacity: 0.9;
+      }
+
+      .actions {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 0.55rem;
+        padding: 0.9rem 0.8rem;
+      }
+
+      .tile {
+        background: var(--card);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        border-radius: 0.9rem;
+        padding: 0.7rem;
+      }
+
+      .tile .icon {
+        width: 2rem;
+        height: 2rem;
+        border-radius: 0.6rem;
+        display: grid;
+        place-items: center;
+        background: #1e3a4f;
+        color: var(--mint-soft);
+        margin-bottom: 0.45rem;
+        font-size: 0.95rem;
+      }
+
+      .tile strong {
+        display: block;
+        font-size: 0.72rem;
+      }
+
+      .tile span {
+        display: block;
+        font-size: 0.58rem;
+        color: rgba(255, 255, 255, 0.5);
+        margin-top: 0.1rem;
+      }
+
+      .section {
+        padding: 4.5rem 0 2rem;
+      }
+
+      .section h3 {
+        font-family: var(--font-display);
+        font-size: clamp(1.8rem, 3.5vw, 2.4rem);
+        margin: 0 0 0.6rem;
+        letter-spacing: -0.02em;
+      }
+
+      .section > .wrap > .intro {
+        color: var(--muted);
+        max-width: 36rem;
+        margin: 0 0 2rem;
+      }
+
+      .features {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 1rem;
+      }
+
+      .feature {
+        background: rgba(19, 37, 54, 0.72);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        border-radius: 1.25rem;
+        padding: 1.35rem 1.25rem;
+        transition:
+          transform 0.25s ease,
+          border-color 0.25s ease;
+      }
+
+      .feature:hover {
+        transform: translateY(-4px);
+        border-color: rgba(46, 196, 162, 0.35);
+      }
+
+      .feature .mark {
+        color: var(--mint-soft);
+        font-size: 1.2rem;
+        margin-bottom: 0.7rem;
+      }
+
+      .feature h4 {
+        margin: 0 0 0.4rem;
+        font-size: 1.05rem;
+      }
+
+      .feature p {
+        margin: 0;
+        color: var(--muted);
+        font-size: 0.92rem;
+      }
+
+      .privacy {
+        margin: 3rem 0 1rem;
+        padding: 1.5rem;
+        border-radius: 1.25rem;
+        background: linear-gradient(120deg, rgba(22, 54, 40, 0.75), rgba(18, 42, 56, 0.75));
+        border: 1px solid rgba(46, 196, 162, 0.25);
+      }
+
+      .privacy strong {
+        color: var(--mint-soft);
+      }
+
+      footer {
+        padding: 2.5rem 0 3rem;
+        color: var(--muted);
+        font-size: 0.9rem;
+        border-top: 1px solid rgba(255, 255, 255, 0.08);
+        margin-top: 2rem;
+      }
+
+      footer .row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 1rem;
+        justify-content: space-between;
+        align-items: center;
+      }
+
+      footer a {
+        color: var(--mint-soft);
+      }
+
+      @keyframes rise {
+        from {
+          opacity: 0;
+          transform: translateY(18px);
+        }
+        to {
+          opacity: 1;
+          transform: none;
+        }
+      }
+
+      @keyframes float-in {
+        from {
+          opacity: 0;
+          transform: translateY(28px) scale(0.98);
+        }
+        to {
+          opacity: 1;
+          transform: none;
+        }
+      }
+
+      @keyframes float {
+        0%,
+        100% {
+          transform: translateY(0);
+        }
+        50% {
+          transform: translateY(-10px);
+        }
+      }
+
+      @media (max-width: 880px) {
+        .hero {
+          grid-template-columns: 1fr;
+          min-height: auto;
+          padding-top: 1.5rem;
+        }
+
+        .phone-stage {
+          order: -1;
+        }
+
+        .features {
+          grid-template-columns: 1fr;
+        }
+
+        .nav-links span.hide-sm {
+          display: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="bg" aria-hidden="true"></div>
+    <div class="grain" aria-hidden="true"></div>
+
+    <div class="wrap">
+      <header class="nav">
+        <div class="brand">MindCare</div>
+        <nav class="nav-links" aria-label="Primary">
+          <a href="#features">Features</a>
+          <a class="hide-sm" href="https://simasjonelis.github.io/mindcare-legal/">Privacy</a>
+          <a href="mailto:mindcare.support@gmail.com">Support</a>
+        </nav>
+      </header>
+
+      <section class="hero">
+        <div>
+          <p class="eyebrow">Mental wellness · on your device</p>
+          <h1>Your calm,<br /><span>closer than ever</span></h1>
+          <p class="lede">
+            Mood tracking, breathing, meditation, and private AI support — built for everyday
+            mental wellbeing, with your data staying on your phone.
+          </p>
+          <div class="cta-row">
+            <a
+              class="btn btn-primary"
+              href="https://play.google.com/store/apps/details?id=com.mindcare.app"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Get it on Google Play
+            </a>
+            <a class="btn btn-ghost" href="mailto:mindcare.support@gmail.com">
+              mindcare.support@gmail.com
+            </a>
+          </div>
+        </div>
+
+        <div class="phone-stage" aria-hidden="true">
+          <div class="phone">
+            <div class="phone-screen">
+              <div class="notch"></div>
+              <div class="phone-header">
+                <div class="status"><span>9:41</span><span>●●●</span></div>
+                <h2>Good Morning,<br />Friend</h2>
+                <p>Take care of your mental health today</p>
+              </div>
+              <div class="actions">
+                <div class="tile">
+                  <div class="icon">✦</div>
+                  <strong>AI Support</strong>
+                  <span>Wellness chat</span>
+                </div>
+                <div class="tile">
+                  <div class="icon">◎</div>
+                  <strong>Breathing</strong>
+                  <span>Guided calm</span>
+                </div>
+                <div class="tile">
+                  <div class="icon">☾</div>
+                  <strong>Meditation</strong>
+                  <span>5 min relief</span>
+                </div>
+                <div class="tile">
+                  <div class="icon">♡</div>
+                  <strong>Health</strong>
+                  <span>Live metrics</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="features">
+        <div class="wrap" style="width: 100%; padding: 0">
+          <h3>Built for real calm</h3>
+          <p class="intro">
+            Simple tools you can open in seconds — no account, no social feed, no pressure.
+          </p>
+          <div class="features">
+            <article class="feature">
+              <div class="mark">◎</div>
+              <h4>Breathe & meditate</h4>
+              <p>Guided breathing and short audio sessions when stress spikes.</p>
+            </article>
+            <article class="feature">
+              <div class="mark">✦</div>
+              <h4>AI wellness support</h4>
+              <p>On-device chat for coping ideas, with crisis-aware safety redirects.</p>
+            </article>
+            <article class="feature">
+              <div class="mark">♡</div>
+              <h4>Mood + Health</h4>
+              <p>Track how you feel, and optionally see steps, sleep, and heart rate.</p>
+            </article>
+          </div>
+
+          <div class="privacy">
+            <p style="margin: 0">
+              <strong>Privacy by design.</strong> MindCare stores your wellness data on your
+              device. Optional Health Connect access is read-only and only used for your
+              Health Dashboard.
+              <a href="https://simasjonelis.github.io/mindcare-legal/">Read the Privacy Policy →</a>
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <footer>
+        <div class="row">
+          <div>
+            <strong style="color: var(--text)">MindCare</strong>
+            · mobile app for relaxation and mental wellbeing
+          </div>
+          <div>
+            Support:
+            <a href="mailto:mindcare.support@gmail.com">mindcare.support@gmail.com</a>
+          </div>
+        </div>
+      </footer>
+    </div>
+  </body>
+</html>
