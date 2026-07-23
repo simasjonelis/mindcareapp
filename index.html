@@ -202,91 +202,181 @@
         animation: float 7s ease-in-out infinite;
       }
 
+      /* Real MindCare HomeScreen mock (dark + nature theme) */
       .phone-screen {
         height: 100%;
         border-radius: 2rem;
         overflow: hidden;
-        background: #0b1a28;
+        background: #0f172a;
         position: relative;
+        font-family: var(--font-ui);
       }
 
       .notch {
         position: absolute;
-        top: 0.55rem;
+        top: 0.45rem;
         left: 50%;
         transform: translateX(-50%);
-        width: 38%;
-        height: 1.1rem;
-        background: #050b12;
+        width: 36%;
+        height: 1rem;
+        background: #020617;
         border-radius: 999px;
-        z-index: 2;
+        z-index: 3;
+      }
+
+      .app-home {
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+        position: relative;
       }
 
       .status {
         display: flex;
         justify-content: space-between;
-        padding: 0.85rem 1.1rem 0;
-        font-size: 0.68rem;
+        padding: 0.75rem 0.95rem 0;
+        font-size: 0.62rem;
         font-weight: 600;
-        color: rgba(255, 255, 255, 0.9);
+        color: rgba(255, 255, 255, 0.92);
       }
 
       .phone-header {
-        background: linear-gradient(145deg, #45dbb4, #2ec4a2 55%, #1aa884);
-        border-bottom-left-radius: 1.4rem;
-        border-bottom-right-radius: 1.4rem;
-        padding: 0 0 1.2rem;
+        background: linear-gradient(145deg, #34d399, #10b981 48%, #059669);
+        border-bottom-left-radius: 1rem;
+        border-bottom-right-radius: 1rem;
+        padding: 0 0 0.85rem;
+        flex-shrink: 0;
       }
 
       .phone-header h2 {
-        margin: 0.9rem 1.1rem 0.25rem;
-        font-family: var(--font-display);
-        font-size: 1.35rem;
-        line-height: 1.1;
+        margin: 0.65rem 0.95rem 0.2rem;
+        font-size: 1.05rem;
+        line-height: 1.15;
+        font-weight: 700;
+        letter-spacing: -0.02em;
       }
 
       .phone-header p {
-        margin: 0 1.1rem;
-        font-size: 0.72rem;
-        opacity: 0.9;
+        margin: 0 0.95rem;
+        font-size: 0.62rem;
+        opacity: 0.92;
+        font-weight: 500;
+      }
+
+      .home-scroll {
+        flex: 1;
+        overflow: hidden;
+        padding: 0.65rem 0.7rem 2.6rem;
+        background: #0f172a;
+      }
+
+      .section-label {
+        margin: 0 0 0.45rem;
+        font-size: 0.78rem;
+        font-weight: 700;
+        color: #f8fafc;
       }
 
       .actions {
         display: grid;
         grid-template-columns: 1fr 1fr;
-        gap: 0.55rem;
-        padding: 0.9rem 0.8rem;
+        gap: 0.45rem;
       }
 
       .tile {
-        background: var(--card);
-        border: 1px solid rgba(255, 255, 255, 0.08);
-        border-radius: 0.9rem;
-        padding: 0.7rem;
+        background: #1e293b;
+        border-radius: 0.75rem;
+        padding: 0.55rem 0.4rem 0.5rem;
+        text-align: center;
+        box-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
       }
 
       .tile .icon {
-        width: 2rem;
-        height: 2rem;
-        border-radius: 0.6rem;
+        width: 1.85rem;
+        height: 1.85rem;
+        border-radius: 0.55rem;
         display: grid;
         place-items: center;
-        background: #1e3a4f;
-        color: var(--mint-soft);
-        margin-bottom: 0.45rem;
-        font-size: 0.95rem;
+        margin: 0 auto 0.35rem;
+        font-size: 0.85rem;
+        color: #fff;
       }
 
       .tile strong {
         display: block;
-        font-size: 0.72rem;
+        font-size: 0.58rem;
+        font-weight: 700;
+        color: #f8fafc;
+        line-height: 1.2;
       }
 
       .tile span {
         display: block;
-        font-size: 0.58rem;
-        color: rgba(255, 255, 255, 0.5);
-        margin-top: 0.1rem;
+        font-size: 0.48rem;
+        color: #94a3b8;
+        margin-top: 0.12rem;
+        line-height: 1.2;
+      }
+
+      .rec-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin: 0.75rem 0 0.4rem;
+      }
+
+      .rec-head .section-label {
+        margin: 0;
+        display: flex;
+        align-items: center;
+        gap: 0.3rem;
+      }
+
+      .match {
+        font-size: 0.5rem;
+        font-weight: 700;
+        color: #34d399;
+        background: rgba(16, 185, 129, 0.18);
+        padding: 0.18rem 0.4rem;
+        border-radius: 999px;
+      }
+
+      .rec-card {
+        background: linear-gradient(135deg, #10b981, #059669);
+        border-radius: 0.75rem;
+        padding: 0.55rem 0.65rem;
+        color: #fff;
+      }
+
+      .rec-card .reason {
+        font-size: 0.5rem;
+        opacity: 0.9;
+        font-weight: 600;
+        margin: 0 0 0.15rem;
+      }
+
+      .rec-card .desc {
+        font-size: 0.62rem;
+        font-weight: 600;
+        margin: 0;
+        line-height: 1.25;
+      }
+
+      .crisis-fab {
+        position: absolute;
+        right: 0.55rem;
+        bottom: 0.55rem;
+        z-index: 4;
+        display: flex;
+        align-items: center;
+        gap: 0.3rem;
+        background: #ef4444;
+        color: #fff;
+        border-radius: 999px;
+        padding: 0.4rem 0.65rem;
+        font-size: 0.52rem;
+        font-weight: 700;
+        box-shadow: 0 8px 18px rgba(239, 68, 68, 0.4);
       }
 
       .section {
@@ -470,32 +560,71 @@
           <div class="phone">
             <div class="phone-screen">
               <div class="notch"></div>
-              <div class="phone-header">
-                <div class="status"><span>9:41</span><span>●●●</span></div>
-                <h2>Good Morning,<br />Friend</h2>
-                <p>Take care of your mental health today</p>
-              </div>
-              <div class="actions">
-                <div class="tile">
-                  <div class="icon">✦</div>
-                  <strong>AI Support</strong>
-                  <span>Wellness chat</span>
+              <div class="app-home">
+                <div class="phone-header">
+                  <div class="status"><span>9:41</span><span>5G ▮▮▮</span></div>
+                  <h2>Good Morning, Friend</h2>
+                  <p>Take care of your mental health today</p>
                 </div>
-                <div class="tile">
-                  <div class="icon">◎</div>
-                  <strong>Breathing</strong>
-                  <span>Guided calm</span>
+                <div class="home-scroll">
+                  <p class="section-label">Quick Actions</p>
+                  <div class="actions">
+                    <div class="tile">
+                      <div class="icon" style="background: #6366f1">💬</div>
+                      <strong>AI Support</strong>
+                      <span>Wellness support chat</span>
+                    </div>
+                    <div class="tile">
+                      <div class="icon" style="background: #f59e0b">🫁</div>
+                      <strong>Breathing</strong>
+                      <span>Guided exercises</span>
+                    </div>
+                    <div class="tile">
+                      <div class="icon" style="background: #10b981">🧘</div>
+                      <strong>Quick Meditation</strong>
+                      <span>5 min stress relief</span>
+                    </div>
+                    <div class="tile">
+                      <div class="icon" style="background: #ef4444">🙂</div>
+                      <strong>Track Mood</strong>
+                      <span>How are you feeling?</span>
+                    </div>
+                    <div class="tile">
+                      <div class="icon" style="background: #8b5cf6">📚</div>
+                      <strong>Resources</strong>
+                      <span>Mental health articles</span>
+                    </div>
+                    <div class="tile">
+                      <div class="icon" style="background: #6366f1">👤</div>
+                      <strong>Profile</strong>
+                      <span>Edit Profile</span>
+                    </div>
+                    <div class="tile">
+                      <div class="icon" style="background: #f59e0b">🏆</div>
+                      <strong>Challenges</strong>
+                      <span>Daily challenges</span>
+                    </div>
+                    <div class="tile">
+                      <div class="icon" style="background: #6366f1">📊</div>
+                      <strong>Analytics</strong>
+                      <span>Deep insights</span>
+                    </div>
+                    <div class="tile">
+                      <div class="icon" style="background: #10b981">💗</div>
+                      <strong>Health</strong>
+                      <span>Holistic dashboard</span>
+                    </div>
+                  </div>
+                  <div class="rec-head">
+                    <p class="section-label"><span>✨</span> AI Recommendations</p>
+                    <span class="match">75% match</span>
+                  </div>
+                  <div class="rec-card">
+                    <p class="reason">Based on your activity</p>
+                    <p class="desc">Take a moment to center yourself</p>
+                  </div>
                 </div>
-                <div class="tile">
-                  <div class="icon">☾</div>
-                  <strong>Meditation</strong>
-                  <span>5 min relief</span>
-                </div>
-                <div class="tile">
-                  <div class="icon">♡</div>
-                  <strong>Health</strong>
-                  <span>Live metrics</span>
-                </div>
+                <div class="crisis-fab"><span>🛡️</span> Crisis Support</div>
               </div>
             </div>
           </div>
